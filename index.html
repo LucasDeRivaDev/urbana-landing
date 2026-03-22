@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <title>URBANA - Tienda de Ropa</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,26 +15,34 @@
   <!-- =====================
        BANNER SUPERIOR
        ===================== -->
-  <div class="top-banner">
-    <div class="top-banner-track">
-      <span>Envío gratis en compras superiores a $50.000</span>
-      <span>·</span>
-      <span>Retiro gratis en tienda</span>
-      <span>·</span>
-      <span>Hasta 12 cuotas sin interés</span>
-      <span>·</span>
-      <span>Devoluciones sin costo en 30 días</span>
-      <span>·</span>
-      <span>Envío gratis en compras superiores a $50.000</span>
-      <span>·</span>
-      <span>Retiro gratis en tienda</span>
-      <span>·</span>
-      <span>Hasta 12 cuotas sin interés</span>
-      <span>·</span>
-      <span>Devoluciones sin costo en 30 días</span>
-      <span>·</span>
-    </div>
-  </div>
+       <div class="top-banner swiper bannerSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">Envío gratis en compras superiores a $50.000</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Retiro gratis en tienda</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Hasta 12 cuotas sin interés</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Devoluciones sin costo en 30 días</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Envío gratis en compras superiores a $50.000</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Retiro gratis en tienda</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Hasta 12 cuotas sin interés</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Devoluciones sin costo en 30 días</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Envío gratis en compras superiores a $50.000</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Retiro gratis en tienda</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Hasta 12 cuotas sin interés</div>
+          <div class="swiper-slide">·</div>
+          <div class="swiper-slide">Devoluciones sin costo en 30 días</div>
+          <div class="swiper-slide">·</div>
+        </div>
+      </div>
 
   <!-- =====================
        HEADER
@@ -85,6 +94,39 @@
         <div class="hero-tag">Nueva colección · Otoño/Invierno</div>
       </div>
     </section>
+
+<!-- =====================
+     COUNTDOWN
+     ===================== -->
+     <div class="countdown-section">
+      <div class="countdown-inner">
+        <div class="countdown-text">
+          <span class="countdown-fire">🔥</span>
+          <span class="countdown-label">Oferta especial termina en:</span>
+        </div>
+        <div class="countdown-timer">
+          <div class="countdown-block">
+            <span class="countdown-num" id="cdDays">00</span>
+            <span class="countdown-unit">días</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-block">
+            <span class="countdown-num" id="cdHours">00</span>
+            <span class="countdown-unit">horas</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-block">
+            <span class="countdown-num" id="cdMinutes">00</span>
+            <span class="countdown-unit">min</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-block">
+            <span class="countdown-num" id="cdSeconds">00</span>
+            <span class="countdown-unit">seg</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- =====================
          SERVICIOS
@@ -459,6 +501,8 @@
     </svg>
   </a>
 
+  <!-- Swiper JS va AQUÍ, antes de main.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

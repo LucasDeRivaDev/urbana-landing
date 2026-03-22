@@ -1,4 +1,21 @@
 // =====================
+// Banner animado (Swiper)
+// =====================
+new Swiper('.bannerSwiper', {
+  slidesPerView: 'auto',
+  loop: true,
+  speed: 4000,
+  autoplay: {
+    delay: 0,
+    disableOnInteraction: false,
+    reverseDirection: false,
+  },
+  allowTouchMove: false,
+  cssMode: false,
+  grabCursor: false,
+});
+
+// =====================
 // Menú hamburguesa
 // =====================
 function toggleMenu() {
@@ -482,3 +499,115 @@ function initWishlistButtons() {
 }
 
 initWishlistButtons();
+
+/// =====================
+// Countdown + descuento dominical
+// =====================
+(function() {
+  const originalPrices = {};
+
+  document.querySelectorAll('.producto-card').forEach(function(card) {
+    const name = card.dataset.productName;
+    const price = parseInt(card.dataset.productPrice);
+    originalPrices[name] = price;
+  });
+
+  function getNextSunday() {
+    const now = new Date();
+    const day = now.getDay(); // 0=dom, 1=lun...6=sab
+    const daysUntilSunday = day === 0 ? 7 : 7 - day;
+    const next = new Date(now);
+    next.setDate(now.getDate() + daysUntilSunday);
+    next.setHours(0, 0, 0, 0);
+    return next;
+  }
+
+  function isSunday() {
+    return new Date().getDay() === 0;
+  }
+
+  function applyDiscount() {
+    document.body.classList.add('oferta-activa');
+
+    document.querySelectorAll('.producto-card').forEach(function(card) {
+      const name = card.dataset.productName;
+      const original = originalPrices[name];
+      if (!original) return;
+
+      const discounted = Math.round(original * 0.70);
+      card.dataset.productPrice = discounted;
+
+      const precioEl = card.querySelector('.precio-actual');
+      if (precioEl && !card.querySelector('.precio-original-countdown')) {
+        const tachado = document.createElement('span');
+        tachado.className = 'precio-original-countdown';
+        tachado.textContent = formatARS(original);
+        precioEl.parentNode.insertBefore(tachado, precioEl.nextSibling);
+        precioEl.textContent = formatARS(discounted);
+      }
+    });
+
+    const label = document.querySelector('.countdown-label');
+    if (label) {
+      label.textContent = '🎉 ¡Oferta activa hoy! 30% de descuento';
+      label.classList.add('activa');
+    }
+
+    // Ocultar timer y mostrar solo el mensaje
+    const timer = document.querySelector('.countdown-timer');
+    if (timer) timer.style.display = 'none';
+  }
+
+  function removeDiscount() {
+    document.body.classList.remove('oferta-activa');
+
+    document.querySelectorAll('.producto-card').forEach(function(card) {
+      const name = card.dataset.productName;
+      const original = originalPrices[name];
+      if (!original) return;
+
+      card.dataset.productPrice = original;
+
+      const precioEl = card.querySelector('.precio-actual');
+      if (precioEl) precioEl.textContent = formatARS(original);
+
+      const tachado = card.querySelector('.precio-original-countdown');
+      if (tachado) tachado.remove();
+    });
+  }
+
+  function tick() {
+    if (isSunday()) {
+      applyDiscount();
+      return;
+    }
+
+    removeDiscount();
+
+    const now = new Date();
+    const target = getNextSunday();
+    const diff = target - now;
+
+    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cdDays').textContent    = String(days).padStart(2, '0');
+    document.getElementById('cdHours').textContent   = String(hours).padStart(2, '0');
+    document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+
+    const label = document.querySelector('.countdown-label');
+    if (label) {
+      label.textContent = 'Oferta especial termina en:';
+      label.classList.remove('activa');
+    }
+
+    const timer = document.querySelector('.countdown-timer');
+    if (timer) timer.style.display = '';
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();

@@ -27,26 +27,21 @@
     font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.5px;
-    overflow: hidden;
-    white-space: nowrap;
     height: 36px;
-    display: flex;
+    overflow: hidden;
+  }
+  
+  .top-banner .swiper-wrapper {
     align-items: center;
   }
   
-  .top-banner-track {
-    display: inline-flex;
-    gap: 32px;
-    animation: banner-scroll 28s linear infinite;
-  }
-  
-  .top-banner-track span {
-    flex-shrink: 0;
-  }
-  
-  @keyframes banner-scroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  .top-banner .swiper-slide {
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0 24px;
+    height: 36px;
   }
   
   /* =====================
@@ -1169,6 +1164,92 @@
   .fade-in:nth-child(2) { transition-delay: 0.1s; }
   .fade-in:nth-child(3) { transition-delay: 0.2s; }
   .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+  /* =====================
+   COUNTDOWN
+   ===================== */
+.countdown-section {
+  background: #111;
+  padding: 20px 10vw;
+}
+
+.countdown-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.countdown-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-fire {
+  font-size: 1.2rem;
+}
+
+.countdown-label {
+  color: #facc15;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.countdown-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+  min-width: 52px;
+  text-align: center;
+}
+
+.countdown-unit {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.countdown-sep {
+  font-size: 1.5rem;
+  color: #facc15;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* Cuando la oferta está activa */
+.oferta-activa .precio-actual {
+  color: #ef4444;
+}
+
+.oferta-activa .precio-original-countdown {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-decoration: line-through;
+  margin-left: 4px;
+}
+
+.countdown-label.activa {
+  color: #ef4444;
+}
   
   /* =====================
      RESPONSIVE — MOBILE
