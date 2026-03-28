@@ -500,7 +500,7 @@ function initWishlistButtons() {
 
 initWishlistButtons();
 
-/// =====================
+// =====================
 // Countdown + descuento dominical
 // =====================
 (function() {
@@ -514,7 +514,7 @@ initWishlistButtons();
 
   function getNextSunday() {
     const now = new Date();
-    const day = now.getDay(); // 0=dom, 1=lun...6=sab
+    const day = now.getDay();
     const daysUntilSunday = day === 0 ? 7 : 7 - day;
     const next = new Date(now);
     next.setDate(now.getDate() + daysUntilSunday);
@@ -553,7 +553,6 @@ initWishlistButtons();
       label.classList.add('activa');
     }
 
-    // Ocultar timer y mostrar solo el mensaje
     const timer = document.querySelector('.countdown-timer');
     if (timer) timer.style.display = 'none';
   }
@@ -610,4 +609,41 @@ initWishlistButtons();
 
   tick();
   setInterval(tick, 1000);
+})();
+
+// =====================
+// Formulario → n8n webhook
+// =====================
+(function() {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value;
+    const email = document.getElementById('email').value;
+    const mensaje = document.getElementById('mensaje').value;
+    const submitBtn = form.querySelector('[type="submit"]');
+
+    submitBtn.textContent = 'Enviando...';
+    submitBtn.disabled = true;
+
+    try {
+      await fetch('https://lucasderiviadev.app.n8n.cloud/webhook-test/73943dbe-5ba9-4bd9-8c83-fac5cb79e648', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, mensaje })
+      });
+      submitBtn.textContent = '¡Mensaje enviado!';
+      form.reset();
+    } catch (err) {
+      submitBtn.textContent = 'Error al enviar';
+    }
+
+    setTimeout(function() {
+      submitBtn.textContent = 'Enviar mensaje';
+      submitBtn.disabled = false;
+    }, 3000);
+  });
 })();
