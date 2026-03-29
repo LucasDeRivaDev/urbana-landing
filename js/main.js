@@ -630,7 +630,7 @@ initWishlistButtons();
     submitBtn.disabled = true;
 
     try {
-      await fetch('https://lucasderiviadev.app.n8n.cloud/webhook-test/73943dbe-5ba9-4bd9-8c83-fac5cb79e648', {
+      await fetch('https://lucasderiviadev.app.n8n.cloud/webhook/73943dbe-5ba9-4bd9-8c83-fac5cb79e648', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, email, mensaje })
